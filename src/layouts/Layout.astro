@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { 
+	title = 'Ground Control - Find Your Perfect Coffee Match', 
+	description = 'Tell Ground Control what ingredients you have in your inventory, and discover coffee recipes you can make right now, plus what is missing for other drinks!' 
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+		
+		<!-- Google Fonts for Cute and Modern Typography -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+	</head>
+	<body class="bg-amber-50/40 text-stone-800 font-sans min-h-screen selection:bg-amber-200 selection:text-amber-900">
+		<div class="relative overflow-hidden min-h-screen flex flex-col">
+			<!-- Subtle background design blobs for cute aesthetic -->
+			<div class="absolute -top-40 -right-40 w-96 h-96 bg-amber-200/20 rounded-full blur-3xl pointer-events-none"></div>
+			<div class="absolute -bottom-40 -left-40 w-96 h-96 bg-emerald-100/30 rounded-full blur-3xl pointer-events-none"></div>
+
+			<!-- Main content shell -->
+			<main class="flex-grow">
+				<slot />
+			</main>
+
+			<!-- Cozy footer -->
+			<footer class="py-8 text-center text-stone-400 text-sm border-t border-amber-100/50 bg-stone-50/50">
+				<p class="font-medium">☕️ Ground Control — Made with love for coffee lovers</p>
+				<p class="text-xs mt-1">Check your inventory, discover brews, and add your secret recipes.</p>
+			</footer>
+		</div>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		font-family: 'Outfit', sans-serif;
+	}
+	h1, h2, h3, h4, h5, h6 {
+		font-family: 'Quicksand', sans-serif;
+	}
+</style>
